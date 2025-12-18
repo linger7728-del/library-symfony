@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Читатели</title>
+</head>
+<body>
+    <h2>Список читателей</h2>
+    <a href="{{ path('admin_readers_new') }}">+ Добавить читателя</a>
+    <table border="1" style="margin-top: 20px; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>ФИО</th>
+                <th>Номер билета</th>
+                <th>Email</th>
+                <th>Телефон</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reader in readers %}
+            <tr>
+                <td>{{ reader.fullName }}</td>
+                <td>{{ reader.libraryCardNumber }}</td>
+                <td>{{ reader.email }}</td>
+                <td>{{ reader.phone }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">Нет читателей</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="/admin/books">← Книги</a> | <a href="/logout">Выйти</a></p>
+</body>
+</html>

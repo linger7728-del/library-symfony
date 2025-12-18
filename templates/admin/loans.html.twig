@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Выдачи</title>
+</head>
+<body>
+    <h2>Выдачи книг</h2>
+    <table border="1" style="border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Читатель</th>
+                <th>Книга (инв. №)</th>
+                <th>Выдана</th>
+                <th>Срок до</th>
+                <th>Возвращена</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr>
+                <td>{{ loan.reader.fullName }}</td>
+                <td>{{ loan.bookCopy.book.title }} ({{ loan.bookCopy.inventoryNumber }})</td>
+                <td>{{ loan.issueDate|date('d.m.Y') }}</td>
+                <td>{{ loan.dueDate|date('d.m.Y') }}</td>
+                <td>{{ loan.returnDate ? loan.returnDate|date('d.m.Y') : '—' }}</td>
+                <td>
+                    {% if loan.returnDate %}
+                        <span style="color:green">Возвращена</span>
+                    {% elseif loan.dueDate < "now"|date %}
+                        <span style="color:red">Просрочена</span>
+                    {% else %}
+                        Активна
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">Нет выдач</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="/admin/readers">← Читатели</a> | <a href="/logout">Выйти</a></p>
+</body>
+</html>

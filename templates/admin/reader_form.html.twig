@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ form.vars.data.id ? 'Редактировать' : 'Добавить' }} читателя</title>
+</head>
+<body>
+    <h2>{{ form.vars.data.id ? 'Редактировать читателя' : 'Добавить читателя' }}</h2>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">{{ form.vars.data.id ? 'Сохранить' : 'Добавить' }}</button>
+    {{ form_end(form) }}
+
+    <p><a href="{{ path('admin_readers') }}">← Назад к списку</a></p>
+</body>
+</html>

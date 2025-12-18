@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет читателя</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; }
+        h1 { color: #333; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; background-color: #f9f9f9; }
+        .card h2 { margin-top: 0; color: #0066cc; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .logout { float: right; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Личный кабинет читателя</h1>
+
+    <div class="card">
+        <h2>Мои данные</h2>
+        <p><strong>ФИО:</strong> {{ reader.fullName }}</p>
+        <p><strong>Номер билета:</strong> {{ reader.libraryCardNumber }}</p>
+        <p><strong>Email:</strong> {{ reader.email }}</p>
+        <p><strong>Телефон:</strong> {{ reader.phone }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Мои выдачи</h2>
+        {% if loans|length > 0 %}
+            <table border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Книга</th>
+                        <th>Выдана</th>
+                        <th>Срок до</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in loans %}
+                    <tr>
+                        <td>{{ loan.bookCopy.book.title }} ({{ loan.bookCopy.inventoryNumber }})</td>
+                        <td>{{ loan.issueDate|date('d.m.Y') }}</td>
+                        <td>{{ loan.dueDate|date('d.m.Y') }}</td>
+                        <td>
+                            {% if loan.returnDate %}
+                                <span style="color:green">Возвращена</span>
+                            {% elseif loan.dueDate < "now"|date %}
+                                <span style="color:red">Просрочена</span>
+                            {% else %}
+                                Активна
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>У вас нет активных выдач.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Мои штрафы</h2>
+        {% if fines|length > 0 %}
+            <table border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Причина</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fine in fines %}
+                    <tr>
+                        <td>{{ fine.reason }}</td>
+                        <td>{{ fine.amount }} ₽</td>
+                        <td>
+                            {% if fine.status == 'paid' %}
+                                <span style="color:green">Оплачен</span>
+                            {% else %}
+                                <span style="color:red">Не оплачен</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ fine.createdAt|date('d.m.Y H:i') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>У вас нет штрафов.</p>
+        {% endif %}
+    </div>
+
+    <div class="logout">
+        <a href="{{ path('app_logout') }}">Выйти</a>
+    </div>
+</body>
+</html>

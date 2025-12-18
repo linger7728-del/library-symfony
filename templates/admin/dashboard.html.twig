@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Панель администратора</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; }
+        h1 { color: #333; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; background-color: #f9f9f9; }
+        .card h2 { margin-top: 0; color: #0066cc; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .logout { float: right; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Панель администратора</h1>
+
+    <div class="card">
+        <h2>Книги</h2>
+        <p><a href="{{ path('admin_books') }}">Управление книгами</a></p>
+        <p><a href="{{ path('admin_books_new') }}">Добавить новую книгу</a></p>
+    </div>
+
+    <div class="card">
+        <h2>Читатели</h2>
+        <p><a href="{{ path('admin_readers') }}">Управление читателями</a></p>
+        <p><a href="{{ path('admin_readers_new') }}">Добавить нового читателя</a></p>
+    </div>
+
+    
+</body>
+</html>

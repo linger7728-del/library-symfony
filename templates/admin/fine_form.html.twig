@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Начислить штраф</title>
+</head>
+<body>
+    <h2>Начислить штраф</h2>
+    <form method="post">
+        <div>
+            <label>Читатель:</label>
+            <select name="reader_id" required>
+                <option value="">— Выберите —</option>
+                {% for reader in readers %}
+                <option value="{{ reader.id }}">{{ reader.fullName }} ({{ reader.libraryCardNumber }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label>Сумма:</label>
+            <input type="number" step="0.01" name="amount" required>
+        </div>
+        <div>
+            <label>Причина:</label>
+            <textarea name="reason" required></textarea>
+        </div>
+        <button type="submit">Начислить</button>
+    </form>
+    <p><a href="{{ path('admin_fines') }}">← Назад</a></p>
+</body>
+</html>

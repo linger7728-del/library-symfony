@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Штрафы</title>
+</head>
+<body>
+    <h2>Штрафы</h2>
+    <a href="{{ path('admin_fines_new') }}">+ Начислить штраф</a>
+    <table border="1" style="margin-top: 20px; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Читатель</th>
+                <th>Сумма</th>
+                <th>Причина</th>
+                <th>Статус</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fine in fines %}
+            <tr>
+                <td>{{ fine.reader.fullName }}</td>
+                <td>{{ fine.amount }} ₽</td>
+                <td>{{ fine.reason }}</td>
+                <td>
+                    {% if fine.status == 'paid' %}
+                        <span style="color:green">Оплачен</span>
+                    {% else %}
+                        <span style="color:red">Не оплачен</span>
+                    {% endif %}
+                </td>
+                <td>{{ fine.createdAt|date('d.m.Y H:i') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">Нет штрафов</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="/admin/readers">← Читатели</a> | <a href="/logout">Выйти</a></p>
+</body>
+</html>
